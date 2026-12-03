@@ -1,0 +1,36 @@
+FROM php:8.3-apache
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    libcurl4-openssl-dev ca-certificates && \
+    docker-php-ext-install curl && \
+    rm -rf /var/lib/apt/lists/*
+
+WORKDIR /var/www/html
+COPY . /var/www/html/
+RUN test -f /var/www/html/admin/index.php && \
+    test -f /var/www/html/admin/menu-editor.php && \
+    test -f /var/www/html/admin/login.php && \
+    test -f /var/www/html/admin/editor.php && \
+    test -f /var/www/html/admin/.htaccess && \
+    test -f /var/www/html/admin/css/admin.css && \
+    test -f /var/www/html/admin/js/admin.js && \
+    test -f /var/www/html/admin/js/menu-editor.js && \
+    test -f /var/www/html/admin/js/login.js && \
+    test -f /var/www/html/admin/js/editor.js && \
+    test -f /var/www/html/admin/api/admin-login.php && \
+    test -f /var/www/html/admin/api/users-api.php && \
+    test -f /var/www/html/admin/api/supabase-config.php && \
+    test -f /var/www/html/admin/includes/paths.php && \
+    test -f /var/www/html/admin/js/tatamu-data.js && \
+    test -f /var/www/html/admin/config/secrets.example.php && \
+    test -f /var/www/html/admin/assets/favicon.png && \
+    test -f /var/www/html/admin/Dockerfile.vercel && \
+    test -f /var/www/html/admin/vercel.json && \
+    test -f /var/www/html/admin/docker-entrypoint.sh && \
+    a2enmod rewrite headers && \
+    chown -R www-data:www-data /var/www/html
+
+COPY docker-entrypoint.sh /usr/local/bin/tatamu-entrypoint
+RUN chmod +x /usr/local/bin/tatamu-entrypoint
+EXPOSE 8080
+CMD ["/usr/local/bin/tatamu-entrypoint"]
