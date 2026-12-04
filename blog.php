@@ -157,26 +157,24 @@
       </section>
     </main>
 
-    <footer class="footer">
-      <div class="footer-brand">
-        <a href="<?= tatamu_url('index.php') ?>" aria-label="TATAMU, ke beranda"><img src="<?= tatamu_url('assets/logo-tatamu-horizontal.webp') ?>" alt="TATAMU" width="170" height="46"></a>
-        <p>Tatamu Cafe &amp; Gelato. Hangout space di Purworejo.</p>
-      </div>
-      <div class="footer-cols">
-        <div>
-          <h4>Jelajahi</h4>
-          <ul>
-            <li><a href="<?= tatamu_url('index.php') ?>">Beranda</a></li>
-            <li><a href="<?= tatamu_url('menu.php') ?>">Menu</a></li>
-            <li><a href="<?= tatamu_url('blog.php') ?>">Blog</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4>Ikuti</h4>
-          <a class="icon-btn soft" href="https://www.instagram.com/tatamu.cafe/" target="_blank" rel="noopener" aria-label="Instagram TATAMU"><svg class="ico"><use href="#i-instagram"/></svg></a>
-        </div>
-      </div>
-    </footer>
+    
+<footer class="footer">
+  <a class="brand footer-brand" href="<?= tatamu_url('index.php') ?>">
+    <img src="<?= tatamu_url('assets/logo-tatamu-horizontal.webp') ?>" alt="Tatamu Cafe &amp; Gelato">
+  </a>
+
+  <p>Tatamu Cafe &amp; Gelato. Hangout space di Purworejo.</p>
+
+  <div>
+    <a href="<?= tatamu_url('index.php#about') ?>">Tentang</a>
+    <a href="<?= tatamu_url('menu.php') ?>">Menu</a>
+    <a href="<?= tatamu_url('blog.php') ?>">Blog</a>
+    <a href="<?= tatamu_url('index.php#kunjungi') ?>">Lokasi</a>
+    <a href="https://www.instagram.com/tatamu.cafe/" target="_blank" rel="noopener">Instagram</a>
+  </div>
+
+  <small>© <span id="year"></span> Tatamu Cafe &amp; Gelato, Purworejo.</small>
+</footer>
     <p class="copyright">© 2026 TATAMU Cafe &amp; Gelato, Purworejo.</p>
   </div>
 
