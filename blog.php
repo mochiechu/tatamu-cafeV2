@@ -13,6 +13,7 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="<?= tatamu_url('css/site.css') ?>?v=<?= (int)filemtime(__DIR__ . '/css/site.css') ?>">
   <link rel="stylesheet" href="<?= tatamu_url('css/brand-pages.css') ?>?v=<?= (int)filemtime(__DIR__ . '/css/brand-pages.css') ?>">
+  <link rel="stylesheet" href="<?= tatamu_url('css/footer.css') ?>?v=<?= (int)filemtime(__DIR__ . '/css/footer.css') ?>">
   <style>
     .blog-page .page-title {
       width: calc(100% - 32px);
@@ -157,27 +158,7 @@
       </section>
     </main>
 
-    
-<footer class="footer">
-  <a class="brand footer-brand" href="<?= tatamu_url('index.php') ?>">
-    <img src="<?= tatamu_url('assets/logo-tatamu-horizontal.webp') ?>" alt="Tatamu Cafe &amp; Gelato">
-  </a>
-
-  <p>Tatamu Cafe &amp; Gelato. Hangout space di Purworejo.</p>
-
-  
-<div>
-  <a href="<?= tatamu_url('index.php#about') ?>">Tentang</a>
-  <a href="<?= tatamu_url('menu.php') ?>">Menu</a>
-  <a href="<?= tatamu_url('blog.php') ?>">Blog</a>
-  <a href="<?= tatamu_url('index.php#kunjungi') ?>">Lokasi</a>
-  <a href="https://www.instagram.com/tatamu.cafe/" target="_blank" rel="noopener">Instagram</a>
-</div>
-
-
-  <small>© <span id="year"></span> Tatamu Cafe &amp; Gelato, Purworejo.</small>
-</footer>
-    <p class="copyright">© 2026 TATAMU Cafe &amp; Gelato, Purworejo.</p>
+    <?php require __DIR__ . '/includes/footer.php'; ?>
   </div>
 
   <script src="<?= tatamu_url('api/supabase-config.php') ?>"></script>

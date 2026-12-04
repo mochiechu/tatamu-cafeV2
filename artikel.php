@@ -13,6 +13,7 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="<?= tatamu_url('css/site.css') ?>?v=<?= (int)filemtime(__DIR__ . '/css/site.css') ?>">
   <link rel="stylesheet" href="<?= tatamu_url('css/brand-pages.css') ?>?v=<?= (int)filemtime(__DIR__ . '/css/brand-pages.css') ?>">
+  <link rel="stylesheet" href="<?= tatamu_url('css/footer.css') ?>?v=<?= (int)filemtime(__DIR__ . '/css/footer.css') ?>">
   <style>
     .article-page .page-title { max-width: 1000px; padding: clamp(32px, 5vw, 56px) clamp(20px, 5vw, 56px) 80px; }
     .article-page .article-back {
@@ -102,17 +103,7 @@
       </section>
     </main>
 
-    <footer class="footer">
-      <div class="footer-brand">
-        <a href="<?= tatamu_url('index.php') ?>" aria-label="TATAMU, ke beranda"><img src="<?= tatamu_url('assets/logo-tatamu-horizontal.webp') ?>" alt="TATAMU" width="170" height="46"></a>
-        <p>Tatamu Cafe &amp; Gelato. Hangout space di Purworejo.</p>
-      </div>
-      <div class="footer-cols">
-        <div><h4>Jelajahi</h4><ul><li><a href="<?= tatamu_url('index.php') ?>">Beranda</a></li><li><a href="<?= tatamu_url('menu.php') ?>">Menu</a></li><li><a href="<?= tatamu_url('blog.php') ?>">Blog</a></li></ul></div>
-        <div><h4>Ikuti</h4><a class="icon-btn soft" href="https://www.instagram.com/tatamu.cafe/" target="_blank" rel="noopener" aria-label="Instagram TATAMU"><svg class="ico"><use href="#i-instagram"/></svg></a></div>
-      </div>
-    </footer>
-    <p class="copyright">© 2026 TATAMU Cafe &amp; Gelato, Purworejo.</p>
+    <?php require __DIR__ . '/includes/footer.php'; ?>
   </div>
   <script src="<?= tatamu_url('api/supabase-config.php') ?>"></script>
   <script src="<?= tatamu_url('js/site/tatamu-data.js') ?>"></script>
