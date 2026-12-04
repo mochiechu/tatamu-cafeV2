@@ -25,8 +25,10 @@
       card.hidden = !matches;
       if (matches) visible++;
     });
-    categoryFilter.querySelectorAll('[data-category-filter]').forEach(button => {
-      button.setAttribute('aria-pressed', String(button.dataset.categoryFilter.toLocaleLowerCase() === selected));
+    categoryFilter.querySelectorAll('[role="tab"]').forEach(button => {
+      const active = button.dataset.categoryFilter.toLocaleLowerCase() === selected;
+      button.classList.toggle('is-active', active);
+      button.setAttribute('aria-selected', String(active));
     });
     if (filterStatus) filterStatus.textContent = visible + ' artikel';
     if (emptyMessage) {
@@ -44,14 +46,15 @@
     if (!categories.some(category => category.toLocaleLowerCase() === selectedCategory.toLocaleLowerCase())) {
       selectedCategory = '';
     }
-    categoryFilter.innerHTML = '<button class="category-chip" type="button" data-category-filter="" aria-pressed="true">Semua</button>' +
-      categories.map(category => `<button class="category-chip" type="button" data-category-filter="${esc(category)}" aria-pressed="false">${esc(category)}</button>`).join('');
+    categoryFilter.innerHTML = [{ label: 'Semua', value: '' }, ...categories.map(category => ({ label: category, value: category }))]
+      .map(category => `<button class="tab${category.value.toLocaleLowerCase() === selectedCategory.toLocaleLowerCase() ? ' is-active' : ''}" type="button" role="tab" data-category-filter="${esc(category.value)}" aria-selected="${category.value.toLocaleLowerCase() === selectedCategory.toLocaleLowerCase()}">${esc(category.label)}</button>`)
+      .join('');
     applyCategoryFilter();
   }
 
   if (categoryFilter) {
     categoryFilter.addEventListener('click', event => {
-      const button = event.target.closest('[data-category-filter]');
+      const button = event.target.closest('[role="tab"]');
       if (!button || !categoryFilter.contains(button)) return;
       selectedCategory = button.dataset.categoryFilter || '';
       applyCategoryFilter();
