@@ -410,7 +410,7 @@
 
 .blog-page .cards {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 18px;
 }
 
@@ -420,17 +420,17 @@
 
 .blog-page .cards .card {
   overflow: hidden;
-  padding: 10px;
-  border: 0;
-  border-radius: 4px;
+  padding: 8px;
+  border: 1px solid rgba(52, 43, 37, .08);
+  border-radius: 0;
   background: #fff;
-  box-shadow: none;
-  transition: box-shadow .3s, transform .3s;
+  box-shadow: 0 4px 16px rgba(52, 43, 37, .045);
+  transition: box-shadow .25s, transform .25s;
 }
 
 .blog-page .cards .card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 12px 30px #49372e12;
+  transform: translateY(-3px);
+  box-shadow: 0 12px 26px rgba(52, 43, 37, .1);
 }
 
 .blog-page .cards .card-photo {
@@ -440,7 +440,7 @@
 }
 
 .blog-page .cards .card-body {
-  padding: 15px 5px 7px;
+  padding: 15px 12px 12px;
 }
 
 .blog-page .cards .card-body h3 {
@@ -552,7 +552,7 @@
   }
 
   .blog-page .cards {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .m-grid {
@@ -616,7 +616,7 @@
 
   .blog-page .cards {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
+    gap: 14px;
   }
 
   .m-grid {
@@ -645,8 +645,8 @@
   }
 
   .blog-page .cards {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
+    grid-template-columns: 1fr;
+    gap: 14px;
   }
 
   .blog-page .cards .card-photo {
