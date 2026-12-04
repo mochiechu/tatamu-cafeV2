@@ -165,13 +165,15 @@
 
   <p>Tatamu Cafe &amp; Gelato. Hangout space di Purworejo.</p>
 
-  <div>
-    <a href="<?= tatamu_url('index.php#about') ?>">Tentang</a>
-    <a href="<?= tatamu_url('menu.php') ?>">Menu</a>
-    <a href="<?= tatamu_url('blog.php') ?>">Blog</a>
-    <a href="<?= tatamu_url('index.php#kunjungi') ?>">Lokasi</a>
-    <a href="https://www.instagram.com/tatamu.cafe/" target="_blank" rel="noopener">Instagram</a>
-  </div>
+  
+<div>
+  <a href="<?= tatamu_url('index.php#about') ?>">Tentang</a>
+  <a href="<?= tatamu_url('menu.php') ?>">Menu</a>
+  <a href="<?= tatamu_url('blog.php') ?>">Blog</a>
+  <a href="<?= tatamu_url('index.php#kunjungi') ?>">Lokasi</a>
+  <a href="https://www.instagram.com/tatamu.cafe/" target="_blank" rel="noopener">Instagram</a>
+</div>
+
 
   <small>© <span id="year"></span> Tatamu Cafe &amp; Gelato, Purworejo.</small>
 </footer>
