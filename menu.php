@@ -13,6 +13,18 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="<?= tatamu_url('css/site.css') ?>">
   <link rel="stylesheet" href="<?= tatamu_url('css/brand-pages.css') ?>?v=<?= (int)filemtime(__DIR__ . '/css/brand-pages.css') ?>">
+  <style>
+    .menu-page .page-title { padding: 38px 8% 18px; }
+    .menu-page .block-sm.inset { padding-top: 8px; padding-bottom: 28px; }
+    .menu-page .menu-tools { padding: 8px 0 10px; }
+    .menu-page .m-group { margin-top: 18px; }
+    .menu-page .m-head { margin-bottom: 12px; }
+    .menu-page .menu-note { margin-top: 24px; }
+    @media (max-width: 768px) {
+      .menu-page .page-title { padding: 28px 7% 14px; }
+      .menu-page .block-sm.inset { padding-top: 6px; padding-bottom: 24px; }
+    }
+  </style>
 </head>
 <body>
 
@@ -57,7 +69,7 @@
       </nav>
     </header>
 
-    <main id="isi">
+    <main id="isi" class="menu-page">
       <section class="block inset page-title">
         <span class="kicker">Menu</span>
         <h1>Apa yang mau dipesan hari ini?</h1>
