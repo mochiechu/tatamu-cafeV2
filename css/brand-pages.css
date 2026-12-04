@@ -291,8 +291,9 @@
   font-size: 12px;
 }
 
-/* ---------- Blog ---------- */
-.blog-page .page-title {
+/* ---------- Menu dan Blog ---------- */
+.blog-page .page-title,
+.menu-page .page-title {
   width: calc(100% - 32px);
   max-width: 1120px;
   margin: 12px auto 0;
@@ -304,7 +305,8 @@
     linear-gradient(135deg, #fffdfa, #eee8de);
 }
 
-.blog-page .page-title .kicker {
+.blog-page .page-title .kicker,
+.menu-page .page-title .kicker {
   display: inline-flex;
   margin-bottom: 8px;
   padding: 6px 10px;
@@ -313,15 +315,40 @@
   background: rgba(255, 255, 255, .72);
 }
 
-.blog-page .page-title h1 {
+.blog-page .page-title h1,
+.menu-page .page-title h1 {
   max-width: 13ch;
   margin: 8px 0 8px;
   font-size: clamp(32px, 4.4vw, 46px);
 }
 
-.blog-page .page-title .lead {
+.blog-page .page-title .lead,
+.menu-page .page-title .lead {
   font-size: 14px;
   line-height: 1.6;
+}
+
+.menu-page .block-sm.inset {
+  width: calc(100% - 32px);
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 18px 0 44px;
+}
+
+.menu-page .menu-tools {
+  padding: 10px 0 14px;
+}
+
+.menu-page .m-group {
+  margin-top: 24px;
+}
+
+.menu-page .m-head {
+  margin-bottom: 14px;
+}
+
+.menu-page .menu-note {
+  margin-top: 28px;
 }
 
 .blog-page #daftar {
@@ -543,10 +570,24 @@
     padding: 12px 7% 42px;
   }
 
-  .blog-page .page-title {
+  .blog-page .page-title,
+  .menu-page .page-title {
     width: calc(100% - 24px);
     margin-top: 10px;
     padding: 20px 18px;
+  }
+
+  .menu-page .block-sm.inset {
+    width: calc(100% - 24px);
+    padding: 14px 0 36px;
+  }
+
+  .menu-page .menu-tools .search {
+    width: 100%;
+  }
+
+  .menu-page .menu-note {
+    margin-top: 24px;
   }
 
   .blog-page #daftar {
@@ -598,7 +639,8 @@
     padding: 30px 7% 18px;
   }
 
-  .blog-page .page-title h1 {
+  .blog-page .page-title h1,
+  .menu-page .page-title h1 {
     font-size: clamp(30px, 9vw, 40px);
   }
 
