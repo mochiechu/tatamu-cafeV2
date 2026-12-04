@@ -16,8 +16,8 @@
   <style>
     .blog-page .page-title {
       width: calc(100% - 32px);
-      margin: clamp(20px, 3vw, 36px) auto 0;
-      padding: clamp(24px, 3.8vw, 44px) clamp(24px, 6vw, 68px);
+      margin: clamp(16px, 2vw, 24px) auto 0;
+      padding: clamp(18px, 2.8vw, 32px) clamp(24px, 6vw, 68px);
       border: 1px solid rgba(52, 43, 37, .08);
       border-radius: 24px;
       background: radial-gradient(circle at 90% 12%, rgba(216, 194, 162, .42), transparent 30%), linear-gradient(135deg, #fffdfa, #eee8de);
@@ -29,9 +29,9 @@
       border-radius: 999px;
       background: rgba(255, 255, 255, .72);
     }
-    .blog-page .page-title h1 { max-width: 13ch; margin: 10px 0 12px; font-size: clamp(36px, 5vw, 52px); }
+    .blog-page .page-title h1 { max-width: 13ch; margin: 8px 0 10px; font-size: clamp(32px, 4.4vw, 46px); }
     .blog-page .page-title .lead { font-size: 14px; }
-    .blog-page #daftar { padding-top: clamp(24px, 3.5vw, 36px); }
+    .blog-page #daftar { max-width: 1280px; padding: clamp(22px, 3vw, 32px) clamp(20px, 5vw, 64px) 100px; }
     .blog-page #daftar .blog-filter-bar {
       margin-bottom: 24px;
       padding: 16px 18px;
@@ -44,6 +44,7 @@
     .blog-page .blog-search { width: min(320px, 100%); }
     .blog-page #blog-filter-status { align-self: flex-end; margin-left: auto; }
     .blog-page .cards { gap: clamp(16px, 2.4vw, 28px); }
+    .blog-page .cards [hidden] { display: none; }
     .blog-page .cards .card {
       overflow: hidden;
       padding: 8px;
@@ -57,11 +58,31 @@
     .blog-page .cards .card-body { padding: 18px 12px 12px; }
     .blog-page .cards .card-body h3 { font-size: clamp(19px, 2vw, 22px); }
     .blog-page .blog-empty { border: 1px solid rgba(52, 43, 37, .08); border-radius: 16px; }
+    .blog-page .blog-pagination { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-top: 32px; }
+    .blog-page .blog-pagination[hidden] { display: none; }
+    .blog-page .page-button {
+      display: inline-flex;
+      min-width: 42px;
+      min-height: 42px;
+      align-items: center;
+      justify-content: center;
+      padding: 0 14px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: #fff;
+      color: var(--ink);
+      font: inherit;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .blog-page .page-button:hover:not(:disabled),
+    .blog-page .page-button[aria-current="page"] { border-color: var(--ink); background: var(--ink); color: #fff; }
+    .blog-page .page-button:disabled { cursor: not-allowed; opacity: .5; }
     @media (max-width: 768px) {
       .blog-page .blog-search { width: 100%; }
     }
     @media (max-width: 650px) {
-      .blog-page .page-title { width: calc(100% - 24px); padding: 26px 20px; border-radius: 18px; }
+      .blog-page .page-title { width: calc(100% - 24px); padding: 20px; border-radius: 18px; }
       .blog-page #daftar { padding-top: 24px; }
       .blog-page #daftar .blog-filter-bar { padding: 14px; border-radius: 14px; }
       .blog-page #blog-filter-status { align-self: flex-start; margin-left: 0; }
@@ -132,6 +153,7 @@
       </div>
       <div class="cards"></div>
       <p class="blog-empty" id="blog-empty" hidden>Belum ada artikel yang diterbitkan.</p>
+      <nav class="blog-pagination" id="blog-pagination" aria-label="Halaman artikel" hidden></nav>
       </section>
     </main>
 

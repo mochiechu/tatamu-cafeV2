@@ -5,7 +5,10 @@
   if (!box && !teaser) return;
   const categoryFilter = document.getElementById('blog-category-filter');
   const searchInput = document.getElementById('blog-search');
+  const pagination = document.getElementById('blog-pagination');
+  const PAGE_SIZE = 6;
   let selectedCategory = '';
+  let currentPage = 1;
   const filterStatus = document.getElementById('blog-filter-status');
   const emptyMessage = document.getElementById('blog-empty');
   const teaserEmpty = document.getElementById('blog-teaser-empty');
@@ -21,26 +24,58 @@
     const cards = [...box.querySelectorAll('[data-post]')];
     const selected = selectedCategory.toLocaleLowerCase();
     const query = searchInput ? searchInput.value.trim().toLocaleLowerCase() : '';
-    let visible = 0;
+    const matchingCards = [];
+    const hiddenCards = [];
     cards.forEach(card => {
       const matchesCategory = !selected || categoryOf(card).toLocaleLowerCase() === selected;
       const matchesSearch = !query || (card.dataset.search || card.textContent).toLocaleLowerCase().includes(query);
-      const matches = matchesCategory && matchesSearch;
-      card.hidden = !matches;
-      if (matches) visible++;
+      (matchesCategory && matchesSearch ? matchingCards : hiddenCards).push(card);
     });
+    const visible = matchingCards.length;
+    const pageCount = Math.max(1, Math.ceil(visible / PAGE_SIZE));
+    currentPage = Math.min(currentPage, pageCount);
+    const firstItem = (currentPage - 1) * PAGE_SIZE;
+    matchingCards.forEach((card, index) => {
+      card.hidden = index < firstItem || index >= firstItem + PAGE_SIZE;
+    });
+    hiddenCards.forEach(card => { card.hidden = true; });
     categoryFilter.querySelectorAll('[role="tab"]').forEach(button => {
       const active = button.dataset.categoryFilter.toLocaleLowerCase() === selected;
       button.classList.toggle('is-active', active);
       button.setAttribute('aria-selected', String(active));
     });
-    if (filterStatus) filterStatus.textContent = visible + ' artikel';
+    if (filterStatus) {
+      const lastItem = Math.min(firstItem + PAGE_SIZE, visible);
+      filterStatus.textContent = visible
+        ? 'Menampilkan ' + (firstItem + 1) + '–' + lastItem + ' dari ' + visible + ' artikel'
+        : '0 artikel';
+    }
     if (emptyMessage) {
       emptyMessage.hidden = visible > 0;
       if (!visible) emptyMessage.textContent = cards.length
         ? 'Tidak ada artikel yang cocok. Coba kata kunci atau kategori lain.'
         : 'Belum ada artikel yang diterbitkan.';
     }
+    renderPagination(pageCount);
+  }
+
+  function renderPagination(pageCount) {
+    if (!pagination) return;
+    pagination.hidden = pageCount <= 1;
+    if (pagination.hidden) {
+      pagination.innerHTML = '';
+      return;
+    }
+    const startPage = Math.max(1, Math.min(currentPage - 2, pageCount - 4));
+    const endPage = Math.min(pageCount, startPage + 4);
+    const pageButtons = [];
+    for (let page = startPage; page <= endPage; page++) {
+      const current = page === currentPage;
+      pageButtons.push(`<button class="page-button" type="button" data-page="${page}" aria-label="Halaman ${page}"${current ? ' aria-current="page"' : ''}>${page}</button>`);
+    }
+    pagination.innerHTML = `<button class="page-button" type="button" data-page="${currentPage - 1}"${currentPage === 1 ? ' disabled' : ''}>Sebelumnya</button>` +
+      pageButtons.join('') +
+      `<button class="page-button" type="button" data-page="${currentPage + 1}"${currentPage === pageCount ? ' disabled' : ''}>Berikutnya</button>`;
   }
 
   function updateCategories() {
@@ -61,10 +96,25 @@
       const button = event.target.closest('[role="tab"]');
       if (!button || !categoryFilter.contains(button)) return;
       selectedCategory = button.dataset.categoryFilter || '';
+      currentPage = 1;
       applyFilters();
     });
   }
-  if (searchInput) searchInput.addEventListener('input', applyFilters);
+  if (searchInput) {
+    searchInput.addEventListener('input', () => {
+      currentPage = 1;
+      applyFilters();
+    });
+  }
+  if (pagination) {
+    pagination.addEventListener('click', event => {
+      const button = event.target.closest('[data-page]');
+      if (!button || button.disabled) return;
+      currentPage = Number(button.dataset.page);
+      applyFilters();
+      document.getElementById('daftar')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  }
   updateCategories();
   if (!window.tatamuFetch) return;
 
