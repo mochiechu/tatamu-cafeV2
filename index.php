@@ -187,7 +187,7 @@
             </div>
           </div>
           <div class="contact-actions">
-            <a class="button button-dark" href="https://maps.app.goo.gl/Vu6qVxcz3rU4at5N7" target="_blank" rel="noopener">Petunjuk arah ↗</a>
+            <a class="button button-dark" href="https://maps.app.goo.gl/kn4GnBM57oRhN6bH9" target="_blank" rel="noopener">Petunjuk arah ↗</a>
             <a class="button button-outline" href="#" data-wa>Chat WhatsApp ↗</a>
           </div>
           <p class="contact-instagram"><a href="https://www.instagram.com/tatamu.cafe/" target="_blank" rel="noopener">@tatamu.cafe di Instagram ↗</a></p>
@@ -196,7 +196,7 @@
           <div class="contact-card-top"><span>TEMUKAN KAMI DI PURWOREJO</span><span>✳</span></div>
           <h3>Datang <em>berkunjung.</em></h3>
           <iframe
-            src="https://www.google.com/maps?q=-7.7106428%2C110.0169631&output=embed"
+            src="https://maps.app.goo.gl/kn4GnBM57oRhN6bH9"
             width="100%" height="350" style="border:0;display:block;border-radius:4px"
             allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"
             title="Lokasi Tatamu Cafe &amp; Gelato"></iframe>
