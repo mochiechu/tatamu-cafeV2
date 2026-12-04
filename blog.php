@@ -13,6 +13,53 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="<?= tatamu_url('css/site.css') ?>?v=<?= (int)filemtime(__DIR__ . '/css/site.css') ?>">
   <link rel="stylesheet" href="<?= tatamu_url('css/brand-pages.css') ?>?v=<?= (int)filemtime(__DIR__ . '/css/brand-pages.css') ?>">
+  <style>
+    .blog-page .page-title {
+      width: calc(100% - 32px);
+      margin: clamp(28px, 5vw, 56px) auto 0;
+      padding: clamp(36px, 6vw, 68px) clamp(24px, 7vw, 80px);
+      border: 1px solid rgba(52, 43, 37, .08);
+      border-radius: 24px;
+      background: radial-gradient(circle at 90% 12%, rgba(216, 194, 162, .42), transparent 30%), linear-gradient(135deg, #fffdfa, #eee8de);
+    }
+    .blog-page .page-title .kicker {
+      display: inline-flex;
+      padding: 7px 12px;
+      border: 1px solid rgba(52, 43, 37, .1);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .72);
+    }
+    .blog-page .page-title h1 { max-width: 13ch; margin: 14px 0 16px; font-size: clamp(40px, 6vw, 64px); }
+    .blog-page .page-title .lead { font-size: 15px; }
+    .blog-page #daftar { padding-top: clamp(28px, 4vw, 44px); }
+    .blog-page #daftar .blog-filter-bar {
+      margin-bottom: 24px;
+      padding: 16px 18px;
+      border: 1px solid rgba(52, 43, 37, .08);
+      border-radius: 16px;
+      background: rgba(255, 255, 255, .72);
+    }
+    .blog-page .blog-filter-field select { border-radius: 10px; }
+    .blog-page .cards { gap: clamp(16px, 2.4vw, 28px); }
+    .blog-page .cards .card {
+      overflow: hidden;
+      padding: 8px;
+      border: 1px solid rgba(52, 43, 37, .08);
+      border-radius: 18px;
+      box-shadow: 0 6px 20px rgba(52, 43, 37, .05);
+      transition: box-shadow .25s, transform .25s;
+    }
+    .blog-page .cards .card:hover { transform: translateY(-4px); box-shadow: 0 16px 32px rgba(52, 43, 37, .12); }
+    .blog-page .cards .card-photo { height: auto; aspect-ratio: 1.55; border-radius: 12px; }
+    .blog-page .cards .card-body { padding: 18px 12px 12px; }
+    .blog-page .cards .card-body h3 { font-size: clamp(19px, 2vw, 22px); }
+    .blog-page .blog-empty { border: 1px solid rgba(52, 43, 37, .08); border-radius: 16px; }
+    @media (max-width: 600px) {
+      .blog-page .page-title { width: calc(100% - 24px); padding: 34px 24px; border-radius: 18px; }
+      .blog-page #daftar { padding-top: 24px; }
+      .blog-page #daftar .blog-filter-bar { padding: 14px; border-radius: 14px; }
+    }
+  </style>
 </head>
 <body>
 
@@ -57,7 +104,7 @@
       </nav>
     </header>
 
-    <main id="isi">
+    <main id="isi" class="blog-page">
       <section class="block inset page-title">
         <span class="kicker">Blog</span>
         <h1>Cerita dari Tatamu</h1>
