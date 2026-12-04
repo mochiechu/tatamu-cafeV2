@@ -196,7 +196,7 @@
           <div class="contact-card-top"><span>TEMUKAN KAMI DI PURWOREJO</span><span>✳</span></div>
           <h3>Datang <em>berkunjung.</em></h3>
           <iframe
-            src="https://maps.app.goo.gl/kn4GnBM57oRhN6bH9"
+            src="https://www.google.com/maps?q=-7.7106428%2C110.0169631&z=17&output=embed"
             width="100%" height="350" style="border:0;display:block;border-radius:4px"
             allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"
             title="Lokasi Tatamu Cafe &amp; Gelato"></iframe>
