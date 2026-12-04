@@ -13,6 +13,55 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="<?= tatamu_url('css/site.css') ?>?v=<?= (int)filemtime(__DIR__ . '/css/site.css') ?>">
   <link rel="stylesheet" href="<?= tatamu_url('css/brand-pages.css') ?>?v=<?= (int)filemtime(__DIR__ . '/css/brand-pages.css') ?>">
+  <style>
+    .article-page .page-title { max-width: 1000px; padding: clamp(32px, 5vw, 56px) clamp(20px, 5vw, 56px) 80px; }
+    .article-page .article-back {
+      display: inline-flex;
+      align-items: center;
+      margin-bottom: 20px;
+      padding: 9px 14px;
+      border: 1px solid rgba(52, 43, 37, .1);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .72);
+      font-size: 13px;
+      transition: background .2s, transform .2s;
+    }
+    .article-page .article-back:hover { background: #fff; transform: translateX(-2px); }
+    .article-page #article-content {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: clamp(24px, 5vw, 56px);
+      border: 1px solid rgba(52, 43, 37, .07);
+      border-radius: 22px;
+      box-shadow: 0 12px 36px rgba(52, 43, 37, .06);
+    }
+    .article-page .article-cover { max-height: 460px; aspect-ratio: 16 / 9; margin-bottom: 36px; border-radius: 16px; }
+    .article-page .post { max-width: 68ch; margin: 0 auto; }
+    .article-page .post .kicker {
+      width: fit-content;
+      margin-bottom: 16px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #f3efe8;
+      color: #806c55;
+      font-size: 11px;
+      letter-spacing: .08em;
+    }
+    .article-page .post h2 { margin-bottom: 28px; font-size: clamp(30px, 4.5vw, 44px); line-height: 1.18; }
+    .article-page .post h3 { margin: 36px 0 14px; font-size: clamp(21px, 3vw, 27px); line-height: 1.3; }
+    .article-page .post p { color: #5f554c; font-size: 17px; line-height: 1.9; }
+    .article-page .post p + p { margin-top: 18px; }
+    .article-page .post .lead { color: var(--ink); font-size: 19px; line-height: 1.75; }
+    .article-page .post-list { gap: 12px; margin-top: 18px; font-size: 16px; line-height: 1.8; }
+    .article-page .post-note { padding: 18px 20px; border-left: 3px solid var(--pistachio); border-radius: 0 12px 12px 0; background: #f6f7ef; }
+    @media (max-width: 600px) {
+      .article-page .page-title { padding: 28px 12px 56px; }
+      .article-page #article-content { padding: 22px 18px; border-radius: 16px; }
+      .article-page .article-cover { margin-bottom: 26px; border-radius: 12px; }
+      .article-page .post h2 { margin-bottom: 22px; }
+      .article-page .post p { font-size: 16px; line-height: 1.85; }
+    }
+  </style>
 </head>
 <body>
   <svg class="sprite" aria-hidden="true" focusable="false">
