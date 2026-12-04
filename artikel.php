@@ -28,6 +28,14 @@
       transition: background .2s, transform .2s;
     }
     .article-page .article-back:hover { background: #fff; transform: translateX(-2px); }
+    .article-page .article-preview-notice {
+      margin: 0 auto 16px;
+      padding: 12px 16px;
+      border-left: 3px solid var(--pistachio);
+      background: #f6f7ef;
+      color: #5f554c;
+      font-size: 14px;
+    }
     .article-page #article-content {
       max-width: 880px;
       margin: 0 auto;
