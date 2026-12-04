@@ -71,15 +71,13 @@ a {
   gap: 34px;
 }
 
-.nav a,
-.footer a {
+.nav a {
   font-size: 12px;
   font-weight: 600;
   transition: .2s;
 }
 
-.nav a:hover,
-.footer a:hover {
+.nav a:hover {
   color: #89674e;
 }
 
@@ -618,42 +616,6 @@ a {
   min-height: 16px;
 }
 
-.footer {
-  background: var(--ink);
-  color: var(--cream);
-  text-align: center;
-  padding: 55px 20px 25px;
-}
-
-.footer-brand {
-  display: inline-block;
-}
-
-.footer-brand span {
-  color: #b99a7c;
-}
-
-.footer p {
-  font: italic 17px var(--serif);
-  color: #c5b7a7;
-}
-
-.footer > div {
-  display: flex;
-  justify-content: center;
-  gap: 25px;
-  margin: 28px 0;
-}
-
-.footer small {
-  font-size: 9px;
-  color: #b7aa9b;
-}
-
-.footer a {
-  color: var(--cream);
-}
-
 .site-header .brand {
   display: flex;
   align-items: center;
@@ -665,14 +627,6 @@ a {
   height: 60px;
   object-fit: contain;
   object-position: left center;
-}
-
-.footer-brand img {
-  display: block;
-  width: 200px;
-  max-width: 100%;
-  height: auto;
-  object-fit: contain;
 }
 
 .why-grid {
@@ -1046,14 +1000,5 @@ a {
 
   .contact-card {
     padding: 25px;
-  }
-
-  .footer > div {
-    gap: 14px;
-    flex-wrap: wrap;
-  }
-
-  .footer a {
-    font-size: 10px;
   }
 }
