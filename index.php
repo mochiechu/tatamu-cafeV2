@@ -170,7 +170,7 @@
           <div class="contact-details">
             <div>
               <span>ALAMAT</span>
-              <p>Jl. Kemuning, Kepatihan,<br>Kec. Purworejo, Jawa Tengah 54151</p>
+              <p>72Q8+PQW, Jl. Kemuning, Kepatihan,<br>Kec. Purworejo, Kabupaten Purworejo,<br>Jawa Tengah 54151</p>
             </div>
             <div>
               <span>JAM BUKA</span>
@@ -196,7 +196,7 @@
           <div class="contact-card-top"><span>TEMUKAN KAMI DI PURWOREJO</span><span>✳</span></div>
           <h3>Datang <em>berkunjung.</em></h3>
           <iframe
-            src="https://www.google.com/maps?q=Jl.%20Kemuning%2C%20Kepatihan%2C%20Purworejo%2C%20Jawa%20Tengah%2054151&output=embed"
+            src="https://www.google.com/maps?q=-7.7106428%2C110.0169631&output=embed"
             width="100%" height="350" style="border:0;display:block;border-radius:4px"
             allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"
             title="Lokasi Tatamu Cafe &amp; Gelato"></iframe>
