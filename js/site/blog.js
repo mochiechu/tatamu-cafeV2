@@ -4,6 +4,7 @@
   const teaser = document.querySelector('#blog .teaser');
   if (!box && !teaser) return;
   const categoryFilter = document.getElementById('blog-category-filter');
+  const searchInput = document.getElementById('blog-search');
   let selectedCategory = '';
   const filterStatus = document.getElementById('blog-filter-status');
   const emptyMessage = document.getElementById('blog-empty');
@@ -15,13 +16,16 @@
     return (card.dataset.category || card.querySelector('.tag')?.textContent || '').trim();
   }
 
-  function applyCategoryFilter() {
+  function applyFilters() {
     if (!categoryFilter || !box) return;
     const cards = [...box.querySelectorAll('[data-post]')];
     const selected = selectedCategory.toLocaleLowerCase();
+    const query = searchInput ? searchInput.value.trim().toLocaleLowerCase() : '';
     let visible = 0;
     cards.forEach(card => {
-      const matches = !selected || categoryOf(card).toLocaleLowerCase() === selected;
+      const matchesCategory = !selected || categoryOf(card).toLocaleLowerCase() === selected;
+      const matchesSearch = !query || (card.dataset.search || card.textContent).toLocaleLowerCase().includes(query);
+      const matches = matchesCategory && matchesSearch;
       card.hidden = !matches;
       if (matches) visible++;
     });
@@ -34,7 +38,7 @@
     if (emptyMessage) {
       emptyMessage.hidden = visible > 0;
       if (!visible) emptyMessage.textContent = cards.length
-        ? 'Tidak ada artikel dalam kategori ini.'
+        ? 'Tidak ada artikel yang cocok. Coba kata kunci atau kategori lain.'
         : 'Belum ada artikel yang diterbitkan.';
     }
   }
@@ -49,7 +53,7 @@
     categoryFilter.innerHTML = [{ label: 'Semua', value: '' }, ...categories.map(category => ({ label: category, value: category }))]
       .map(category => `<button class="tab${category.value.toLocaleLowerCase() === selectedCategory.toLocaleLowerCase() ? ' is-active' : ''}" type="button" role="tab" data-category-filter="${esc(category.value)}" aria-selected="${category.value.toLocaleLowerCase() === selectedCategory.toLocaleLowerCase()}">${esc(category.label)}</button>`)
       .join('');
-    applyCategoryFilter();
+    applyFilters();
   }
 
   if (categoryFilter) {
@@ -57,15 +61,16 @@
       const button = event.target.closest('[role="tab"]');
       if (!button || !categoryFilter.contains(button)) return;
       selectedCategory = button.dataset.categoryFilter || '';
-      applyCategoryFilter();
+      applyFilters();
     });
   }
+  if (searchInput) searchInput.addEventListener('input', applyFilters);
   updateCategories();
   if (!window.tatamuFetch) return;
 
   tatamuFetch('posts?select=*&terbit=eq.true&order=created_at.desc').then(rows => {
     if (box) box.innerHTML = rows.map((p, i) => `
-      <a class="card post-card" href="artikel.php?slug=${encodeURIComponent(p.slug)}" data-post="post-${esc(p.slug)}" data-category="${esc(p.kategori || '')}">
+      <a class="card post-card" href="artikel.php?slug=${encodeURIComponent(p.slug)}" data-post="post-${esc(p.slug)}" data-category="${esc(p.kategori || '')}" data-search="${esc([p.judul, p.ringkasan, p.kategori].filter(Boolean).join(' '))}">
         <div class="card-photo ${PH[i % 3]}">
           ${p.foto ? `<img class="photo" data-photo loading="lazy" alt="${esc(p.judul)}" src="${esc(p.foto)}" onerror="this.classList.add('is-broken')">` : ''}
           ${p.kategori ? `<span class="tag">${esc(p.kategori)}</span>` : ''}

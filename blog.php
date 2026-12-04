@@ -16,8 +16,8 @@
   <style>
     .blog-page .page-title {
       width: calc(100% - 32px);
-      margin: clamp(28px, 5vw, 56px) auto 0;
-      padding: clamp(36px, 6vw, 68px) clamp(24px, 7vw, 80px);
+      margin: clamp(20px, 3vw, 36px) auto 0;
+      padding: clamp(24px, 3.8vw, 44px) clamp(24px, 6vw, 68px);
       border: 1px solid rgba(52, 43, 37, .08);
       border-radius: 24px;
       background: radial-gradient(circle at 90% 12%, rgba(216, 194, 162, .42), transparent 30%), linear-gradient(135deg, #fffdfa, #eee8de);
@@ -29,9 +29,9 @@
       border-radius: 999px;
       background: rgba(255, 255, 255, .72);
     }
-    .blog-page .page-title h1 { max-width: 13ch; margin: 14px 0 16px; font-size: clamp(40px, 6vw, 64px); }
-    .blog-page .page-title .lead { font-size: 15px; }
-    .blog-page #daftar { padding-top: clamp(28px, 4vw, 44px); }
+    .blog-page .page-title h1 { max-width: 13ch; margin: 10px 0 12px; font-size: clamp(36px, 5vw, 52px); }
+    .blog-page .page-title .lead { font-size: 14px; }
+    .blog-page #daftar { padding-top: clamp(24px, 3.5vw, 36px); }
     .blog-page #daftar .blog-filter-bar {
       margin-bottom: 24px;
       padding: 16px 18px;
@@ -41,6 +41,7 @@
     }
     .blog-page .blog-filter-field { width: auto; flex: 1; min-width: 0; }
     .blog-page .tabs { flex-wrap: wrap; }
+    .blog-page .blog-search { width: min(320px, 100%); }
     .blog-page #blog-filter-status { align-self: flex-end; margin-left: auto; }
     .blog-page .cards { gap: clamp(16px, 2.4vw, 28px); }
     .blog-page .cards .card {
@@ -56,8 +57,11 @@
     .blog-page .cards .card-body { padding: 18px 12px 12px; }
     .blog-page .cards .card-body h3 { font-size: clamp(19px, 2vw, 22px); }
     .blog-page .blog-empty { border: 1px solid rgba(52, 43, 37, .08); border-radius: 16px; }
+    @media (max-width: 768px) {
+      .blog-page .blog-search { width: 100%; }
+    }
     @media (max-width: 650px) {
-      .blog-page .page-title { width: calc(100% - 24px); padding: 34px 24px; border-radius: 18px; }
+      .blog-page .page-title { width: calc(100% - 24px); padding: 26px 20px; border-radius: 18px; }
       .blog-page #daftar { padding-top: 24px; }
       .blog-page #daftar .blog-filter-bar { padding: 14px; border-radius: 14px; }
       .blog-page #blog-filter-status { align-self: flex-start; margin-left: 0; }
@@ -120,6 +124,10 @@
           <span>Kategori artikel</span>
           <div class="tabs" id="blog-category-filter" role="tablist" aria-label="Kategori artikel"></div>
         </div>
+        <label class="search blog-search">
+          <svg class="ico" aria-hidden="true"><use href="#i-search"/></svg>
+          <input type="search" id="blog-search" placeholder="Cari artikel" aria-label="Cari artikel">
+        </label>
         <p id="blog-filter-status" aria-live="polite"></p>
       </div>
       <div class="cards"></div>
