@@ -14,6 +14,42 @@
   <link rel="stylesheet" href="<?= tatamu_url('css/site.css') ?>?v=<?= (int)filemtime(__DIR__ . '/css/site.css') ?>">
   <link rel="stylesheet" href="<?= tatamu_url('css/brand-pages.css') ?>?v=<?= (int)filemtime(__DIR__ . '/css/brand-pages.css') ?>">
   <style>
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 84px;
+      padding: 0 7%;
+      border-bottom: 1px solid rgba(212, 200, 184, .65);
+      background: rgba(247, 243, 236, .96);
+      backdrop-filter: blur(14px);
+    }
+    .site-header .brand { display: flex; flex: none; align-items: center; }
+    .site-header .brand img { display: block; width: 130px; height: 60px; object-fit: contain; }
+    .site-header .nav {
+      position: static;
+      z-index: auto;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: clamp(18px, 2.4vw, 34px);
+      padding: 0;
+    }
+    .site-header .nav a { font-size: 12px; font-weight: 600; transition: color .2s; }
+    .site-header .nav a:hover,
+    .site-header .nav a[aria-current="page"] { color: #89674e; }
+    .site-header .header-cta {
+      border-bottom: 1px solid var(--ink);
+      padding: 8px 0;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .3px;
+    }
+    .site-header .header-cta span { margin-left: 12px; }
+    .site-header .menu-toggle { display: none; border: 0; background: transparent; color: var(--ink); font-size: 24px; cursor: pointer; }
     .blog-page .page-title {
       width: calc(100% - 32px);
       margin: clamp(28px, 5vw, 56px) auto 0;
@@ -39,7 +75,23 @@
       border-radius: 16px;
       background: rgba(255, 255, 255, .72);
     }
-    .blog-page .blog-filter-field select { border-radius: 10px; }
+    .blog-page .blog-filter-field { width: auto; flex: 1; min-width: 0; }
+    .blog-page .category-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .blog-page .category-chip {
+      min-height: 38px;
+      padding: 8px 14px;
+      border: 1px solid rgba(52, 43, 37, .14);
+      border-radius: 999px;
+      background: #fff;
+      color: var(--muted);
+      font: inherit;
+      font-size: 13px;
+      cursor: pointer;
+      transition: background .2s, color .2s, border-color .2s;
+    }
+    .blog-page .category-chip:hover { border-color: var(--ink); color: var(--ink); }
+    .blog-page .category-chip[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: #fff; }
+    .blog-page #blog-filter-status { align-self: flex-end; margin-left: auto; }
     .blog-page .cards { gap: clamp(16px, 2.4vw, 28px); }
     .blog-page .cards .card {
       overflow: hidden;
@@ -54,10 +106,32 @@
     .blog-page .cards .card-body { padding: 18px 12px 12px; }
     .blog-page .cards .card-body h3 { font-size: clamp(19px, 2vw, 22px); }
     .blog-page .blog-empty { border: 1px solid rgba(52, 43, 37, .08); border-radius: 16px; }
-    @media (max-width: 600px) {
+    @media (max-width: 900px) {
+      .site-header { padding-inline: 5%; }
+    }
+    @media (max-width: 650px) {
+      .site-header { height: 72px; padding-inline: 5%; }
+      .site-header .menu-toggle { display: block; order: 3; }
+      .site-header .header-cta { display: none; }
+      .site-header .nav {
+        position: absolute;
+        top: 72px;
+        left: 0;
+        right: 0;
+        display: none;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 18px;
+        padding: 22px 7%;
+        border-bottom: 1px solid var(--line);
+        background: var(--bg);
+      }
+      .site-header .nav.open { display: flex; }
+      .site-header .nav a { font-size: 14px; }
       .blog-page .page-title { width: calc(100% - 24px); padding: 34px 24px; border-radius: 18px; }
       .blog-page #daftar { padding-top: 24px; }
       .blog-page #daftar .blog-filter-bar { padding: 14px; border-radius: 14px; }
+      .blog-page #blog-filter-status { align-self: flex-start; margin-left: 0; }
     }
   </style>
 </head>
@@ -81,27 +155,18 @@
 
   <a class="skip" href="#isi">Lewati ke isi</a>
   <div class="page">
-    <header class="subhead">
-      <nav class="nav" aria-label="Navigasi utama">
-        <a class="nav-logo" href="<?= tatamu_url('index.php') ?>" aria-label="TATAMU, ke beranda"><img src="<?= tatamu_url('assets/logo-tatamu-horizontal-espresso.webp') ?>" alt="TATAMU" width="170" height="46"></a>
-        <ul class="nav-pill">
-          <li><a href="<?= tatamu_url('index.php') ?>">Beranda</a></li>
-          <li><a href="<?= tatamu_url('menu.php') ?>">Menu</a></li>
-          <li><a href="<?= tatamu_url('blog.php') ?>" aria-current="page">Blog</a></li>
-          <li><a href="<?= tatamu_url('index.php#kunjungi') ?>">Lokasi</a></li>
-        </ul>
-        <div class="nav-actions">
-          <a class="cta cta-sm cta-dark" href="#" data-wa><span>Chat WhatsApp</span><span class="cta-dot"><svg class="ico"><use href="#i-chat"/></svg></span></a>
-        </div>
-        <button class="nav-toggle" type="button" aria-label="Buka navigasi" aria-expanded="false" aria-controls="nav-sheet"><i></i><i></i></button>
-        <div class="nav-sheet" id="nav-sheet">
-          <a href="<?= tatamu_url('index.php') ?>">Beranda</a>
-          <a href="<?= tatamu_url('menu.php') ?>">Menu</a>
-          <a href="<?= tatamu_url('blog.php') ?>" aria-current="page">Blog</a>
-          <a href="<?= tatamu_url('index.php#kunjungi') ?>">Lokasi</a>
-          <a href="#" data-wa class="sheet-cta">Chat WhatsApp</a>
-        </div>
+    <header class="site-header">
+      <a class="brand" href="<?= tatamu_url('index.php') ?>" aria-label="Tatamu, ke beranda">
+        <img src="<?= tatamu_url('assets/logo-tatamu-horizontal-espresso.webp') ?>" alt="Tatamu Cafe &amp; Gelato">
+      </a>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Buka navigasi" aria-expanded="false" aria-controls="nav">☰</button>
+      <nav class="nav" id="nav" aria-label="Navigasi utama">
+        <a href="<?= tatamu_url('index.php#about') ?>">Tentang</a>
+        <a href="<?= tatamu_url('menu.php') ?>">Menu</a>
+        <a href="<?= tatamu_url('blog.php') ?>" aria-current="page">Blog</a>
+        <a href="<?= tatamu_url('index.php#kunjungi') ?>">Lokasi</a>
       </nav>
+      <a class="header-cta" href="#" data-wa>Chat WhatsApp <span>↗</span></a>
     </header>
 
     <main id="isi" class="blog-page">
@@ -113,7 +178,12 @@
 
       <section class="block-sm inset" id="daftar">
       <div class="blog-filter-bar">
-        <label class="blog-filter-field"><span>Kategori artikel</span><select id="blog-category-filter"><option value="">Semua kategori</option></select></label>
+        <div class="blog-filter-field">
+          <span>Kategori artikel</span>
+          <div class="category-chips" id="blog-category-filter" role="group" aria-label="Filter artikel berdasarkan kategori">
+            <button class="category-chip" type="button" data-category-filter="" aria-pressed="true">Semua</button>
+          </div>
+        </div>
         <p id="blog-filter-status" aria-live="polite"></p>
       </div>
       <div class="cards"></div>
