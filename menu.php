@@ -14,15 +14,23 @@
   <link rel="stylesheet" href="<?= tatamu_url('css/site.css') ?>">
   <link rel="stylesheet" href="<?= tatamu_url('css/brand-pages.css') ?>?v=<?= (int)filemtime(__DIR__ . '/css/brand-pages.css') ?>">
   <style>
-    .menu-page .page-title { padding: 38px 8% 18px; }
-    .menu-page .block-sm.inset { padding-top: 8px; padding-bottom: 28px; }
+    .menu-page .page-title {
+      width: calc(100% - 32px);
+      margin: clamp(12px, 1.5vw, 18px) auto 0;
+      padding: clamp(16px, 2.4vw, 26px) clamp(24px, 6vw, 68px);
+    }
+    .menu-page .page-title h1 { margin: 8px 0 10px; font-size: clamp(32px, 4.4vw, 46px); }
+    .menu-page .block-sm.inset { padding: clamp(18px, 2.5vw, 26px) 8% 40px; }
     .menu-page .menu-tools { padding: 8px 0 10px; }
     .menu-page .m-group { margin-top: 18px; }
     .menu-page .m-head { margin-bottom: 12px; }
     .menu-page .menu-note { margin-top: 24px; }
     @media (max-width: 768px) {
-      .menu-page .page-title { padding: 28px 7% 14px; }
-      .menu-page .block-sm.inset { padding-top: 6px; padding-bottom: 24px; }
+      .menu-page .block-sm.inset { padding: 14px 7% 32px; }
+    }
+    @media (max-width: 650px) {
+      .menu-page .page-title { width: calc(100% - 24px); padding: 18px 20px; }
+      .menu-page .page-title h1 { font-size: clamp(28px, 7vw, 36px); }
     }
   </style>
 </head>
