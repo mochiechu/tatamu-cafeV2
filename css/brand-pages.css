@@ -410,7 +410,7 @@
 
 .blog-page .cards {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 18px;
 }
 
@@ -552,7 +552,7 @@
   }
 
   .blog-page .cards {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .m-grid {
@@ -616,7 +616,7 @@
 
   .blog-page .cards {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 14px;
+    gap: 12px;
   }
 
   .m-grid {
@@ -645,8 +645,8 @@
   }
 
   .blog-page .cards {
-    grid-template-columns: 1fr;
-    gap: 14px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
   }
 
   .blog-page .cards .card-photo {
