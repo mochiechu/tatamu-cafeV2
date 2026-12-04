@@ -73,9 +73,9 @@
       const current = page === currentPage;
       pageButtons.push(`<button class="page-button" type="button" data-page="${page}" aria-label="Halaman ${page}"${current ? ' aria-current="page"' : ''}>${page}</button>`);
     }
-    pagination.innerHTML = `<button class="page-button" type="button" data-page="${currentPage - 1}"${currentPage === 1 ? ' disabled' : ''}>Sebelumnya</button>` +
+    pagination.innerHTML = `<button class="page-button" type="button" data-page="${currentPage - 1}" aria-label="Halaman sebelumnya"${currentPage === 1 ? ' disabled' : ''}>‹</button>` +
       pageButtons.join('') +
-      `<button class="page-button" type="button" data-page="${currentPage + 1}"${currentPage === pageCount ? ' disabled' : ''}>Berikutnya</button>`;
+      `<button class="page-button" type="button" data-page="${currentPage + 1}" aria-label="Halaman berikutnya"${currentPage === pageCount ? ' disabled' : ''}>›</button>`;
   }
 
   function updateCategories() {
